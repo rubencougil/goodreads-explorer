@@ -28,6 +28,9 @@ function createApp({ mobile = false } = {}) {
           controls.set(selector, {
             value: selector === '#search-input' ? '' : selector === '#rating-filter' ? '0' : 'all',
             events: {},
+            classList: { toggle() {} },
+            contains() { return false; },
+            focus() {},
             setAttribute() {},
             appendChild() {},
             addEventListener(name, handler) { this.events[name] = handler; }

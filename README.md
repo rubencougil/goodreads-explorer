@@ -1,4 +1,4 @@
-# Goodreads Browser
+# Goodreads Explorer
 
 Static web app to browse your own Goodreads library quickly, with local sync and GitHub Pages deploy.
 
@@ -10,9 +10,13 @@ Static web app to browse your own Goodreads library quickly, with local sync and
 - Focuses only on your books, your shelves, and your ratings
 - Filters by publication year or reading/finish year. Reading years use Goodreads' recorded `dateRead`, not the date a book was added; books without a finish date remain visible under "Todos".
 - Infinite scroll appends books in batches (24 on desktop, 12 on mobile), with lazy-loaded covers and an accessible "Cargar más" button that also works without automatic scrolling. Changing filters or sorting restarts the list.
-- Search and filters stay above the results on tablet and mobile. Keyboard navigation includes a skip link, visible focus indicators, and labelled reading-chart points; reduced-motion preferences are respected.
+- FA Explorer-inspired panels, cards and navigation use a Goodreads-inspired cream, chocolate and muted-green palette.
+- Search stays in the library view, independently of the filters. Filters sit alongside the results on desktop and collapse behind "Mostrar filtros" on tablet and mobile. Opening filters focuses the first control, even while the data loads; closing them restores focus to the toggle. "Limpiar filtros" also resets the search and sorting.
+- Navigation stays in the same position across views, with a collapsible mobile menu. Keyboard navigation includes a skip link, visible focus indicators, Escape to close the menu or filters, and labelled reading-chart points; reduced-motion preferences are respected.
 - Covers use responsive Goodreads image sizes, retry the original URL if a resized image fails, and retain accessible link names even without a cover.
 - Reading statistics use UTC dates, matching the reading-year filter. The monthly timeline includes months with zero reads and shows up to the last 12 consecutive months ending at the latest recorded reading.
+- "Top de lecturas" lets you manually select and order a top 5 or top 10 from books finished in the chosen reading year (`dateRead`, in UTC), regardless of publication year. Books without a finish date are excluded. Drafts and an optional signature stay in this browser, separately for each year and size. If local storage is unavailable or full, drafts survive year/size changes within the current tab, with a warning to download before closing it. The URL preserves the selected year, size and image format across reloads, without including the ranking or signature.
+- Export the top as a JPG for Instagram Stories (1080 × 1920) or X (1600 × 1000), with covers, authors and your ranking. Native file sharing is available where supported; no accounts are connected and nothing is posted automatically. Known Goodreads/Amazon cover hosts may use a public image proxy as a CORS fallback, sending only the cover URL, not the ranking or signature. Failed covers can be retried; absent cover metadata is explicitly marked in the image.
 
 ## Local setup
 

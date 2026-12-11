@@ -1,10 +1,10 @@
 {
-  "name": "Goodreads Browser",
-  "short_name": "GR Browser",
+  "name": "Goodreads Explorer",
+  "short_name": "GR Explorer",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#f3eee2",
-  "theme_color": "#f3eee2",
+  "background_color": "#f9f7f3",
+  "theme_color": "#f4f1ea",
   "icons": [
     {
       "src": "favicon.svg",

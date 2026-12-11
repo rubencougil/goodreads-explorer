@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+    <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+    <meta name="bingbot" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+    <title>Top de lecturas — Goodreads Explorer</title>
+    <meta name="description" content="Elige y ordena tus mejores lecturas del año y crea una imagen para Instagram Stories y X." />
+    <meta name="theme-color" content="#f4f1ea" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="manifest" href="site.webmanifest" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preload" href="data/library.json" as="fetch" crossorigin />
+    <link rel="preconnect" href="https://m.media-amazon.com" />
+    <script src="static-data.js" defer></script>
+    <script src="site.js" defer></script>
+    <script src="top-data.js" defer></script>
+    <script src="top-artwork.js" defer></script>
+    <script src="top.js" defer></script>
+  </head>
+  <body class="top-page">
+    <a class="skip-link" href="#main-content">Saltar al contenido</a>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand-mark" href="index.html" aria-label="Goodreads Explorer, inicio">GR Explorer</a>
+        <button id="nav-menu-toggle" class="hamburger-button" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="top-nav">
+          <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+        </button>
+        <nav id="top-nav" class="top-links" aria-label="Navegación principal">
+          <a href="index.html">Biblioteca</a>
+          <a href="stats.html">Estadísticas</a>
+          <a class="is-active" href="top.html" aria-current="page">Top de lecturas</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main-content" class="page-shell top-shell" tabindex="-1">
+      <div class="top-intro">
+        <p class="eyebrow">Tus mejores lecturas</p>
+        <h1 id="top-title">Mis mejores lecturas del año</h1>
+        <p>Tu selección. Tu orden. Un top para compartir.</p>
+      </div>
+      <p id="top-load-status" class="meta-text" role="status">Cargando biblioteca...</p>
+      <button id="top-retry" class="nav-button" type="button" hidden>Reintentar carga</button>
+      <div class="top-studio-grid">
+        <section id="top-editor" class="panel top-editor" aria-labelledby="top-editor-title" aria-busy="true">
+          <h2 id="top-editor-title">Crea tu top de lecturas</h2>
+          <fieldset id="top-settings" disabled>
+            <legend class="top-step">01 / Elige el año y el tamaño</legend>
+            <div class="top-fields">
+              <label class="field"><span>Año de lectura</span><select id="top-year" aria-describedby="top-year-help"></select></label>
+              <label class="field"><span>Selección</span><select id="top-size"><option value="5">Top 5</option><option value="10">Top 10</option></select></label>
+            </div>
+            <label class="field"><span>Firma en la imagen</span><input id="top-author" maxlength="50" placeholder="Tu nombre (opcional)" /></label>
+          </fieldset>
+          <h3 class="top-step">02 / Selecciona tus libros</h3>
+          <p id="top-year-help" class="meta-text">Solo libros terminados en el año elegido, según la fecha de lectura de Goodreads, sin importar cuándo se publicaron. Los libros sin fecha de finalización no aparecen.</p>
+          <label class="field"><span>Buscar libro o autor</span><input id="top-search" type="search" placeholder="Busca entre las lecturas de ese año..." disabled /></label>
+          <div id="top-candidates" class="top-candidates" role="region" aria-label="Libros disponibles" tabindex="0"></div>
+          <h3 class="top-step">03 / Dales tu orden</h3>
+          <p id="top-count" role="status">0 de 5 seleccionados</p>
+          <ol id="top-selection" class="top-selection" aria-label="Tu ranking"></ol>
+          <p id="top-draft-status" class="meta-text" role="status"></p>
+        </section>
+        <section class="panel top-preview-panel" aria-labelledby="top-preview-title">
+          <div class="top-preview-heading">
+            <div><p class="eyebrow">Tu selección personal</p><h2 id="top-preview-title">Vista previa</h2></div>
+            <label class="field"><span>Formato</span><select id="top-format"><option value="story">Instagram Story</option><option value="x">Post en X</option></select></label>
+          </div>
+          <p id="top-dimensions" class="meta-text">1080 × 1920 px · Vertical 9:16</p>
+          <div class="top-canvas-stage"><canvas id="top-canvas" width="1080" height="1920" role="img" aria-label="Vista previa de tu top anual"></canvas></div>
+          <p id="top-export-status" class="meta-text" role="status" aria-live="polite">Selecciona 5 libros para descargar la imagen.</p>
+          <div class="top-export-actions">
+            <button id="top-download" class="nav-button top-download" type="button" disabled>Descargar imagen</button>
+            <button id="top-share" class="nav-button" type="button" disabled hidden>Compartir imagen</button>
+            <button id="top-retry-images" class="nav-button" type="button" hidden>Reintentar portadas</button>
+          </div>
+          <p class="meta-text top-share-help">Descarga el JPG para subirlo a Stories o adjuntarlo en X. En móviles compatibles puedes usar el menú de compartir. No se conectan cuentas ni se publica automáticamente.</p>
+          <p class="meta-text top-share-help">Si el servidor de una portada no permite exportarla, se intenta cargar a través de un proxy público de imágenes. Solo se envía la URL de esa portada, nunca tu ranking ni tu firma.</p>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer"><p><strong>Goodreads Explorer</strong><span>Tu biblioteca, a tu ritmo.</span></p></footer>
+  </body>
+</html>

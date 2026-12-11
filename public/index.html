@@ -6,12 +6,12 @@
     <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
     <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
     <meta name="bingbot" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
-    <title>Goodreads Browser</title>
+    <title>Goodreads Explorer — Tu biblioteca de libros</title>
     <meta
       name="description"
       content="Explora tu biblioteca de Goodreads con portadas, filtros rápidos, scroll infinito y enlaces directos a libros y autores."
     />
-    <meta name="theme-color" content="#f3eee2" />
+    <meta name="theme-color" content="#f4f1ea" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="manifest" href="site.webmanifest" />
     <link rel="preconnect" href="https://m.media-amazon.com" />
@@ -19,124 +19,53 @@
     <link rel="preload" href="data/library.json" as="fetch" crossorigin />
     <link rel="stylesheet" href="styles.css" />
     <script src="static-data.js" defer></script>
+    <script src="site.js" defer></script>
     <script src="app.js" defer></script>
   </head>
   <body class="library-page">
     <a class="skip-link" href="#main-content">Saltar al contenido</a>
     <header class="topbar">
       <div class="topbar-inner">
-        <a class="brand-mark" href="index.html">Goodreads Browser</a>
-        <nav class="top-links" aria-label="Principal">
+        <a class="brand-mark" href="index.html" aria-label="Goodreads Explorer, inicio">GR Explorer</a>
+        <button id="nav-menu-toggle" class="hamburger-button" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="top-nav">
+          <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+        </button>
+        <nav id="top-nav" class="top-links" aria-label="Navegación principal">
           <a class="is-active" href="index.html" aria-current="page">Biblioteca</a>
           <a href="stats.html">Estadísticas</a>
+          <a href="top.html">Top de lecturas</a>
         </nav>
       </div>
     </header>
 
     <main id="main-content" class="page-shell library-shell" tabindex="-1">
-      <section class="explore-header" aria-label="Explorar biblioteca">
-        <div class="explore-header-copy">
-          <h1>Explorar biblioteca</h1>
-          <p id="hero-description" class="hero-copy">
-            Busca por título, autor o estantería.
-          </p>
-        </div>
-        <button id="filters-toggle" class="explore-toggle" type="button" aria-controls="advanced-filters" aria-expanded="false">
-          Mostrar filtros
-        </button>
-      </section>
-
-      <section class="content-grid">
-        <aside class="panel filter-panel">
-          <div class="panel-header">
-            <div>
-              <p class="eyebrow">Filtros</p>
-              <h2>Encuentra cualquier libro</h2>
-            </div>
-          </div>
-
-          <label class="field search-field">
-            <span>Búsqueda</span>
-            <input id="search-input" type="search" placeholder="Título, autor o estantería..." />
-          </label>
-
-          <details class="advanced-filters" id="advanced-filters">
-            <summary>Filtros avanzados</summary>
-            <div class="advanced-filters-body">
-              <label class="field">
-                <span>Estantería</span>
-                <select id="shelf-filter">
-                  <option value="all">Todas</option>
-                </select>
-              </label>
-
-              <label class="field">
-                <span>Estado</span>
-                <select id="status-filter">
-                  <option value="all">Cualquiera</option>
-                  <option value="read">Leído</option>
-                  <option value="currently-reading">Leyendo</option>
-                  <option value="to-read">Pendiente</option>
-                </select>
-              </label>
-
-              <label class="field">
-                <span>Nota mínima</span>
-                <select id="rating-filter">
-                  <option value="0">Todas</option>
-                  <option value="1">1+</option>
-                  <option value="2">2+</option>
-                  <option value="3">3+</option>
-                  <option value="4">4+</option>
-                  <option value="5">5</option>
-                </select>
-              </label>
-
-              <label class="field">
-                <span>Año de publicación</span>
-                <select id="year-filter">
-                  <option value="all">Todos</option>
-                </select>
-              </label>
-
-              <label class="field">
-                <span>Año de lectura</span>
-                <select id="read-year-filter">
-                  <option value="all">Todos</option>
-                </select>
-              </label>
-
-              <label class="field">
-                <span>Ordenar por</span>
-                <select id="sort-by">
-                  <option value="date-read-desc">Fecha leída, más reciente</option>
-                  <option value="rating-desc">Tu nota, mayor a menor</option>
-                  <option value="average-rating-desc">Nota Goodreads, mayor a menor</option>
-                  <option value="title-asc">Título A-Z</option>
-                  <option value="author-asc">Autor A-Z</option>
-                  <option value="year-desc">Año, más nuevo</option>
-                  <option value="date-added-desc">Fecha añadida, más reciente</option>
-                </select>
-              </label>
-            </div>
-          </details>
-        </aside>
-
+      <button id="filters-toggle" class="explore-toggle" type="button" aria-controls="filter-panel" aria-expanded="false">
+        Mostrar filtros
+      </button>
+      <div class="content-grid">
         <section class="panel results-panel" aria-labelledby="results-title">
           <div class="panel-header">
             <div>
-              <p class="eyebrow">Biblioteca</p>
-              <h2 id="results-title">Tus libros</h2>
+              <p class="eyebrow">Explorar</p>
+              <h1 id="results-title">Tus libros</h1>
             </div>
-            <p id="results-meta" class="meta-text" role="status">Cargando...</p>
           </div>
 
+          <div class="view-search" role="search" aria-label="Buscar en la biblioteca">
+            <label class="field">
+              <span>Buscar en la biblioteca</span>
+              <input id="search-input" type="search" placeholder="Título, autor o estantería..." />
+            </label>
+          </div>
+          <p id="hero-description" class="hero-copy library-status">Cargando biblioteca...</p>
+          <p id="results-meta" class="meta-text" role="status">Cargando...</p>
           <noscript><p>Activa JavaScript para buscar y explorar tu biblioteca.</p></noscript>
           <div id="results" class="book-grid" aria-busy="true"></div>
 
           <div id="empty-state" class="empty-state" hidden>
             <h3>No hay libros con estos filtros.</h3>
             <p>Prueba a limpiar algún filtro o vuelve a sincronizar manualmente.</p>
+            <button id="clear-empty-filters" class="nav-button" type="button">Limpiar filtros</button>
           </div>
 
           <div id="error-state" class="empty-state" hidden>
@@ -150,8 +79,63 @@
             <button id="load-more-button" class="nav-button" type="button" aria-controls="results">Cargar más</button>
           </div>
         </section>
-      </section>
+        <aside id="filter-panel" class="panel filter-panel" aria-label="Filtros de la biblioteca">
+          <div class="panel-header">
+            <div><p class="eyebrow">Filtros</p><h2>Filtrar</h2></div>
+          </div>
+          <div class="filter-controls">
+            <label class="field">
+              <span>Estantería</span>
+              <select id="shelf-filter"><option value="all">Todas</option></select>
+            </label>
+            <label class="field">
+              <span>Estado</span>
+              <select id="status-filter">
+                <option value="all">Cualquiera</option>
+                <option value="read">Leído</option>
+                <option value="currently-reading">Leyendo</option>
+                <option value="to-read">Pendiente</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Nota mínima</span>
+              <select id="rating-filter">
+                <option value="0">Todas (incluye sin nota)</option>
+                <option value="1">1+</option>
+                <option value="2">2+</option>
+                <option value="3">3+</option>
+                <option value="4">4+</option>
+                <option value="5">5</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Año de publicación</span>
+              <select id="year-filter"><option value="all">Todos</option></select>
+            </label>
+            <label class="field">
+              <span>Año de lectura</span>
+              <select id="read-year-filter" aria-describedby="read-year-help"><option value="all">Todos</option></select>
+            </label>
+            <p id="read-year-help" class="filter-help">Según la fecha de finalización registrada en Goodreads.</p>
+            <label class="field">
+              <span>Ordenar por</span>
+              <select id="sort-by">
+                <option value="date-read-desc">Fecha leída, más reciente</option>
+                <option value="rating-desc">Tu nota, mayor a menor</option>
+                <option value="average-rating-desc">Nota Goodreads, mayor a menor</option>
+                <option value="title-asc">Título A-Z</option>
+                <option value="author-asc">Autor A-Z</option>
+                <option value="year-desc">Año, más nuevo</option>
+                <option value="date-added-desc">Fecha añadida, más reciente</option>
+              </select>
+            </label>
+            <button id="clear-filters" class="nav-button" type="button">Limpiar filtros</button>
+          </div>
+        </aside>
+      </div>
     </main>
+
+    <footer class="site-footer"><p><strong>Goodreads Explorer</strong><span>Tu biblioteca, a tu ritmo.</span></p></footer>
 
     <template id="book-card-template">
       <article class="book-card">

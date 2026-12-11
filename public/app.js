@@ -10,7 +10,9 @@ const elements = {
   yearFilter: document.querySelector('#year-filter'),
   readYearFilter: document.querySelector('#read-year-filter'),
   sortBy: document.querySelector('#sort-by'),
-  advancedFilters: document.querySelector('#advanced-filters'),
+  filterPanel: document.querySelector('#filter-panel'),
+  clearFilters: document.querySelector('#clear-filters'),
+  clearEmptyFilters: document.querySelector('#clear-empty-filters'),
   resultsTitle: document.querySelector('#results-title'),
   resultsMeta: document.querySelector('#results-meta'),
   results: document.querySelector('#results'),
@@ -29,6 +31,8 @@ let filteredBooks = [];
 let renderedCount = 0;
 let loadObserver = null;
 const mobileFilterQuery = window.matchMedia('(max-width: 640px)');
+const filterLayoutQuery = window.matchMedia('(max-width: 980px)');
+let filtersExpanded = false;
 const MOBILE_PAGE_SIZE = 12;
 const DESKTOP_PAGE_SIZE = 24;
 
@@ -467,6 +471,19 @@ function installEvents() {
   ].forEach((control) => control.addEventListener('input', render));
 
   elements.loadMoreButton.addEventListener('click', loadNextBatch);
+  [elements.clearFilters, elements.clearEmptyFilters].forEach((button) => {
+    button.addEventListener('click', () => {
+      elements.searchInput.value = '';
+      elements.shelfFilter.value = 'all';
+      elements.statusFilter.value = 'all';
+      elements.ratingFilter.value = '0';
+      elements.yearFilter.value = 'all';
+      elements.readYearFilter.value = 'all';
+      elements.sortBy.value = 'date-read-desc';
+      render();
+      elements.searchInput.focus();
+    });
+  });
 }
 
 function installInfiniteScroll() {
@@ -481,28 +498,45 @@ function installInfiniteScroll() {
   }, { rootMargin: '400px 0px' });
 }
 
-function syncAdvancedFiltersVisibility() {
-  if (!elements.advancedFilters) {
-    return;
-  }
-
-  elements.advancedFilters.open = !mobileFilterQuery.matches;
-  syncFiltersToggleLabel();
+function syncFiltersVisibility() {
+  setFiltersExpanded(!filterLayoutQuery.matches);
 }
 
-function syncFiltersToggleLabel() {
-  if (!elements.filtersToggle || !elements.advancedFilters) {
+function setFiltersExpanded(expanded, focusFirst = false) {
+  if (!elements.filtersToggle || !elements.filterPanel) {
     return;
   }
 
-  const expanded = elements.advancedFilters.open;
-  elements.filtersToggle.textContent = expanded ? 'Ocultar filtros' : 'Mostrar filtros';
-  elements.filtersToggle.setAttribute('aria-expanded', String(expanded));
+  const focusWasInside = elements.filterPanel.contains(document.activeElement);
+  filtersExpanded = expanded;
+  elements.filterPanel.classList.toggle('is-open', filtersExpanded);
+  elements.filtersToggle.textContent = filtersExpanded ? 'Ocultar filtros' : 'Mostrar filtros';
+  elements.filtersToggle.setAttribute('aria-expanded', String(filtersExpanded));
+  if (expanded && focusFirst) {
+    elements.shelfFilter.focus();
+  } else if (!expanded && focusWasInside) {
+    elements.filtersToggle.focus();
+  }
+}
+
+function installFilterControls() {
+  elements.filtersToggle.addEventListener('click', () => setFiltersExpanded(!filtersExpanded, true));
+  elements.filterPanel.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && filterLayoutQuery.matches) {
+      event.preventDefault();
+      setFiltersExpanded(false);
+    }
+  });
+  if (typeof filterLayoutQuery.addEventListener === 'function') {
+    filterLayoutQuery.addEventListener('change', syncFiltersVisibility);
+  } else if (typeof filterLayoutQuery.addListener === 'function') {
+    filterLayoutQuery.addListener(syncFiltersVisibility);
+  }
+  syncFiltersVisibility();
 }
 
 async function init() {
   try {
-    syncAdvancedFiltersVisibility();
     elements.errorState.hidden = true;
     elements.emptyState.hidden = true;
     elements.resultsMeta.textContent = 'Cargando...';
@@ -528,19 +562,6 @@ async function init() {
         : 'Todavía no hay datos sincronizados. Ejecuta la sincronización manual para poblar la biblioteca.';
     }
 
-    if (elements.filtersToggle && elements.advancedFilters) {
-      elements.filtersToggle.addEventListener('click', () => {
-        elements.advancedFilters.open = !elements.advancedFilters.open;
-        syncFiltersToggleLabel();
-      });
-      elements.advancedFilters.addEventListener('toggle', syncFiltersToggleLabel);
-      syncFiltersToggleLabel();
-    }
-    if (typeof mobileFilterQuery.addEventListener === 'function') {
-      mobileFilterQuery.addEventListener('change', syncAdvancedFiltersVisibility);
-    } else if (typeof mobileFilterQuery.addListener === 'function') {
-      mobileFilterQuery.addListener(syncAdvancedFiltersVisibility);
-    }
     installEvents();
     installInfiniteScroll();
     render();
@@ -565,4 +586,5 @@ async function init() {
 }
 
 elements.retryButton.addEventListener('click', init);
+installFilterControls();
 init();
